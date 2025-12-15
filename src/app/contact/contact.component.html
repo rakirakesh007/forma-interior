@@ -1,0 +1,103 @@
+<section id="contact" class="contact-section">
+  <div class="contact-wrapper">
+    <!-- LEFT: info -->
+    <div class="contact-info">
+      <span class="eyebrow">Contact Us</span>
+      <h2>Let’s Design Your Dream Home</h2>
+      <p>
+        Share a few details and our design expert will get in touch to discuss your
+        requirements, budget and timelines. No spam, just interiors.
+      </p>
+
+      <div class="info-cards">
+        <mat-card class="info-card" appearance="outlined">
+          <mat-icon>call</mat-icon>
+          <div>
+            <h3>Call Us</h3>
+            <p>+91 9036906665</p>
+          </div>
+        </mat-card>
+
+        <mat-card class="info-card" appearance="outlined">
+          <mat-icon>mail</mat-icon>
+          <div>
+            <h3>Email</h3>
+            <p>{{ 'formaInterior18@gmail.com' }}</p>
+          </div>
+        </mat-card>
+
+        <!-- <mat-card class="info-card" appearance="outlined">
+          <mat-icon>location_on</mat-icon>
+          <div>
+            <h3>Studio</h3>
+            <p>HRBR Layout, Bangalore, India</p>
+          </div>
+        </mat-card> -->
+      </div>
+    </div>
+
+    <!-- RIGHT: form -->
+    <div class="contact-form-wrapper">
+      <mat-card class="contact-card" appearance="outlined">
+        <form [formGroup]="contactForm" (ngSubmit)="onSubmit()">
+
+          <!-- ✅ Web3Forms hidden fields -->
+          <input type="hidden" formControlName="access_key" />
+          <input type="hidden" formControlName="subject" />
+          <input type="hidden" formControlName="from_name" />
+
+          <!-- ✅ Honeypot (spam protection) -->
+          <input type="hidden" formControlName="botcheck" class="hp" tabindex="-1" autocomplete="off" />
+
+          <div class="form-grid">
+            <mat-form-field appearance="fill">
+              <mat-label>Your Name *</mat-label>
+              <input matInput formControlName="name" />
+              <mat-error *ngIf="f['name'].touched && f['name'].invalid">
+                Please enter your name.
+              </mat-error>
+            </mat-form-field>
+
+            <mat-form-field appearance="fill">
+              <mat-label>Phone Number *</mat-label>
+              <input matInput formControlName="phone" />
+              <mat-error *ngIf="f['phone'].touched && f['phone'].invalid">
+                Please enter a valid phone number.
+              </mat-error>
+            </mat-form-field>
+
+            <mat-form-field appearance="fill">
+              <mat-label>Email (optional)</mat-label>
+              <input matInput formControlName="email" />
+              <mat-error *ngIf="f['email'].touched && f['email'].invalid">
+                Please enter a valid email.
+              </mat-error>
+            </mat-form-field>
+
+            <mat-form-field appearance="fill">
+              <mat-label>City *</mat-label>
+              <input matInput formControlName="city" />
+              <mat-error *ngIf="f['city'].touched && f['city'].invalid">
+                Please enter your city.
+              </mat-error>
+            </mat-form-field>
+          </div>
+
+          <mat-form-field appearance="fill" class="message-field">
+            <mat-label>Tell us a bit about your space</mat-label>
+            <textarea matInput formControlName="message" rows="4"></textarea>
+          </mat-form-field>
+
+          <button mat-raised-button color="primary" type="submit" class="submit-btn"
+            [disabled]="loading || contactForm.invalid">
+            {{ loading ? 'Sending...' : 'Request Free Consultation' }}
+          </button>
+
+          <!-- ✅ status messages -->
+          <p *ngIf="successMsg" class="success-msg">{{ successMsg }}</p>
+          <p *ngIf="errorMsg" class="error-msg">{{ errorMsg }}</p>
+        </form>
+      </mat-card>
+    </div>
+  </div>
+</section>

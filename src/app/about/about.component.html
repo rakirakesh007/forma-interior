@@ -1,0 +1,99 @@
+<section class="about-section" id="about-us">
+  <div class="about-main">
+    <!-- LEFT -->
+    <div class="about-visual">
+      <div class="image-stack">
+        <div class="image-top">
+          <img src="/assets/hero-image-left.png" alt="Living room interior" loading="lazy" />
+
+          <!-- <div class="experience-badge">
+            <div class="badge-number">9+</div>
+            <div class="badge-text">Years Of<br />Experience</div>
+          </div> -->
+
+          <!-- <div class="feedback-pill">
+            <span class="feedback-label">Positive Feedback</span>
+            <span class="feedback-value">95%</span>
+          </div> -->
+        </div>
+
+        <div class="image-bottom">
+          <img src="/assets/hero-image-right.png" alt="Dining interior" loading="lazy" />
+        </div>
+
+        <div class="decor-dots"></div>
+      </div>
+    </div>
+
+    <!-- RIGHT -->
+    <div class="about-content">
+      <div class="eyebrow">
+        <span class="eyebrow-line"></span>
+        <span>About Us</span>
+      </div>
+
+      <h2 class="about-title">WELCOME TO FORMA INTERIOR</h2>
+
+      <p class="lead">
+        We bring you modern, functional and stylish home designs that transform your space with creativity,
+        functionality and aesthetics.
+      </p>
+
+      <ul class="about-points">
+        <li><b>Consultation & Concepts:</b> understanding client vision and lifestyle</li>
+        <li><b>Space Planning & Visualisation:</b> 3D renders and mood boards</li>
+        <li><b>Material Selection:</b> luxury finishes and custom details</li>
+        <li><b>Execution & Supervision:</b> precision, project management</li>
+        <li><b>Final Styling:</b> finishing touches that define sophistication</li>
+      </ul>
+
+      <p>
+        <b>Signature Kitchens Series:</b> modular kitchens for urban living featuring matte finishes,
+        concealed storage and premium fittings.
+      </p>
+    </div>
+  </div>
+
+  <!-- <div class="about-highlights">
+    <mat-card *ngFor="let item of highlights" class="highlight-card" appearance="outlined">
+      <div class="highlight-icon-wrapper">
+        <mat-icon>{{ item.icon }}</mat-icon>
+      </div>
+      <div class="highlight-text">
+        <h3>{{ item.title }}</h3>
+        <p>{{ item.subtitle }}</p>
+      </div>
+    </mat-card>
+  </div> -->
+</section>
+
+<section class="process-section" id="process">
+  <div class="head">
+    <h2>Our Design Process</h2>
+    <p>Clear steps from brief to final delivery.</p>
+  </div>
+
+  <ol class="timeline">
+    <li class="step" *ngFor="let s of steps; let last = last" [class.final]="last">
+      <div class="rail">
+        <span class="dot" [class]="s.tone"></span>
+        <span class="line" *ngIf="!last"></span>
+      </div>
+
+      <mat-card class="card" [class]="s.tone" appearance="outlined">
+        <div class="card-top">
+          <div class="icon" [class]="s.tone">
+            <mat-icon>{{ s.icon }}</mat-icon>
+          </div>
+
+          <div class="titles">
+            <div class="label" [class]="s.tone">{{ s.label }}</div>
+            <h3 class="title">{{ s.title }}</h3>
+          </div>
+        </div>
+
+        <p class="desc">{{ s.desc }}</p>
+      </mat-card>
+    </li>
+  </ol>
+</section>

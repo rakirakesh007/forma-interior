@@ -1,0 +1,142 @@
+:host {
+  display: block;
+}
+
+.top-toolbar {
+  height: 84px;
+  padding: 0 20px;
+  background: linear-gradient(135deg, #0a0a0a 0%, #1b1b1b 60%, #111 100%);
+  color: #fff;
+}
+
+.toolbar-left {
+  display: flex;
+  align-items: center;
+  min-width: 220px;
+}
+
+.brand-logo {
+  height: 64px;      
+  width: auto;
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(0 2px 6px rgba(0,0,0,.6));
+}
+
+.spacer {
+  flex: 1 1 auto;
+}
+
+.toolbar-links a {
+  color: #fff;
+  font-weight: 600;
+  letter-spacing: .4px;
+  text-transform: uppercase;
+}
+
+.toolbar-links a:hover {
+  opacity: 0.85;
+}
+
+.logo-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  border: 2px solid rgba(255, 255, 255, 0.6);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.logo-text {
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+
+.toolbar-links {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.spacer {
+  flex: 1 1 auto;
+}
+
+/* Single hero banner */
+
+.hero-banner {
+  position: relative;
+  height: 80vh;
+  min-height: 480px;
+  max-height: 720px;
+  background-image: url('../../assets/hero-banner-forma.png');
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+}
+
+/* dark overlay + text aligned right (similar to your reference) */
+.hero-banner-overlay {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    to right,
+    rgba(0, 0, 0, 0.7),
+    rgba(0, 0, 0, 0.3),
+    transparent
+  );
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 0 6%;
+  box-sizing: border-box;
+}
+
+.hero-banner-text {
+  max-width: 500px;
+  text-align: right;
+  color: #ffffff;
+}
+
+.hero-banner-text h1 {
+  margin: 0 0 10px;
+  font-size: clamp(28px, 4vw, 40px);
+  letter-spacing: 0.06em;
+}
+
+.hero-banner-text p {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.7;
+  color: #f1f1f1;
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+  .top-toolbar {
+    flex-wrap: wrap;
+    row-gap: 8px;
+  }
+
+  .toolbar-links {
+    display: none;
+  }
+
+  .hero-banner {
+    height: 60vh;
+    min-height: 360px;
+  }
+
+  .hero-banner-overlay {
+    justify-content: center;
+    padding: 0 10%;
+  }
+
+  .hero-banner-text {
+    text-align: center;
+  }
+}

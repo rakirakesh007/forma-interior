@@ -1,0 +1,34 @@
+<section id="gallery" class="gallery-section">
+    <div class="gallery-header">
+        <span class="eyebrow">Gallery</span>
+        <h2>Spaces We’ve Brought To Life</h2>
+        <p>
+            Browse a curated gallery of our recent projects – from warm living rooms and
+            smart modular kitchens to cosy bedrooms and playful kids rooms.
+        </p>
+    </div>
+
+    <div class="gallery-filters">
+        <mat-chip-listbox aria-label="Gallery categories" class="gallery-chip-list">
+            <mat-chip-option *ngFor="let c of categories" [selected]="isSelected(c.id)" (click)="setCategory(c.id)"
+                clickable>
+                {{ c.label }}
+            </mat-chip-option>
+        </mat-chip-listbox>
+    </div>
+
+    <div class="gallery-grid">
+        <mat-card *ngFor="let item of filteredItems()" class="gallery-card" appearance="outlined">
+            <div class="gallery-image-wrapper">
+                <img [src]="item.imageUrl" [alt]="item.title" loading="lazy" />
+                <div class="gallery-overlay">
+                    <h3>{{ item.title }}</h3>
+                    <div class="gallery-meta" *ngIf="item.location">
+                        <mat-icon inline>location_on</mat-icon>
+                        <span>{{ item.location }}</span>
+                    </div>
+                </div>
+            </div>
+        </mat-card>
+    </div>
+</section>

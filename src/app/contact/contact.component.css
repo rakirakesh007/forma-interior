@@ -1,0 +1,140 @@
+:host {
+    display: block;
+    background: #f3f7f9;
+    padding: 64px 24px 72px;
+  }
+  
+  .contact-section {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  
+  .contact-wrapper {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: 40px;
+    align-items: flex-start;
+  }
+  
+  /* Left info */
+  
+  .contact-info {
+    max-width: 520px;
+  }
+  
+  .eyebrow {
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    font-size: 12px;
+    color: #00a8a8;
+    margin-bottom: 8px;
+    display: inline-block;
+  }
+  
+  .contact-info h2 {
+    margin: 0 0 12px;
+    font-size: clamp(26px, 3.4vw, 32px);
+  }
+  
+  .contact-info p {
+    margin: 0 0 16px;
+    color: #555;
+    font-size: 14.5px;
+    line-height: 1.7;
+  }
+  
+  .info-cards {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 12px;
+  }
+  
+  .info-card {
+    border-radius: 16px;
+    padding: 14px 16px;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  
+  .info-card mat-icon {
+    color: #00a8a8;
+  }
+  
+  .info-card h3 {
+    margin: 0 0 4px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  
+  .info-card p {
+    margin: 0;
+    font-size: 13px;
+    color: #555;
+  }
+  
+  /* Right form */
+  
+  .contact-form-wrapper {
+    max-width: 520px;
+    width: 100%;
+  }
+  
+  .contact-card {
+    border-radius: 20px;
+    padding: 20px 22px 22px;
+  }
+  
+  .form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px 16px;
+  }
+  
+  .message-field {
+    width: 100%;
+    margin-top: 8px;
+  }
+  
+  .submit-btn {
+    margin-top: 12px;
+  }
+  
+  .small-note {
+    margin: 8px 0 0;
+    font-size: 11.5px;
+    color: #777;
+  }
+  
+  .success-msg {
+    margin-top: 8px;
+    font-size: 13px;
+    color: #2e7d32;
+  }
+  
+  /* Responsive */
+  
+  @media (max-width: 960px) {
+    .contact-wrapper {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  
+    .contact-form-wrapper {
+      max-width: none;
+    }
+  
+    .info-cards {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  
+  @media (max-width: 600px) {
+    :host {
+      padding-inline: 16px;
+    }
+  
+    .form-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
